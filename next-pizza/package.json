@@ -26,6 +26,7 @@
     "vaul": "^1.1.2"
   },
   "devDependencies": {
+    "@stylistic/eslint-plugin-js": "^4.4.1",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
