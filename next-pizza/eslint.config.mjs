@@ -18,6 +18,7 @@ const eslintConfig = defineConfig([
       '@stylistic/js': stylisticJs,
     },
     rules: {
+      '@next/next/no-img-element': 'off',
       // Отключаем точки с запятой
       '@stylistic/js/semi': ['error', 'never'],
       

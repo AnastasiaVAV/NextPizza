@@ -20,12 +20,12 @@ const Title: React.FC<Props> = ({ text, size = 'sm', className }) => {
   } as const
 
   const mapClassNameBySize = {
-    xs: 'text-[16px]',
-    sm: 'text-[22px]',
-    md: 'text-[26px]',
-    lg: 'text-[32px]',
-    xl: 'text-[40px]',
-    '2xl': 'text-[48px]',
+    xs: 'text-[16px] font-bold',
+    sm: 'text-[22px] font-bold',
+    md: 'text-[26px] font-bold',
+    lg: 'text-[32px] font-extrabold',
+    xl: 'text-[40px] font-bold',
+    '2xl': 'text-[48px] font-bold',
   } as const
 
   return React.createElement(
