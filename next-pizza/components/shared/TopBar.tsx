@@ -16,7 +16,7 @@ const TopBar: React.FC<Props> = ({ className }) => {
         className,
       )}
     >
-      <Container>
+      <Container className="flex items-center justify-between">
         <Categories />
         <SortPopup />
       </Container>

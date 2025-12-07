@@ -16,7 +16,6 @@ const categories: { id: number; name: string }[] = [
   { id: 5, name: 'Кофе' },
   { id: 6, name: 'Напитки' },
   { id: 7, name: 'Десерты' },
-  { id: 8, name: 'Десерты' },
 ]
 const Categories: React.FC<Props> = ({ className }) => {
   const categoryActiveId = useCategoryStore(state => state.activeId)
