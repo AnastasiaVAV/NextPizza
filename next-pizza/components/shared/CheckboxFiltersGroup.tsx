@@ -2,19 +2,22 @@
 
 import React, { useState } from 'react'
 import FilterCheckbox, { FilterCheckboxProps } from './FilterCheckbox'
-import { Input } from '../ui'
+import { Input, Skeleton } from '../ui'
 
 type Item = FilterCheckboxProps
 
 interface Props {
-  title: string;
-  items: Item[];
-  defaultItems: Item[];
-  limit?: number;
-  searchInputPlaceholder?: string;
-  onChange?: (values: string[]) => void;
-  defaultValue?: string[];
-  className?: string;
+  title: string
+  items: Item[]
+  defaultItems?: Item[]
+  limit?: number
+  loading?: boolean
+  searchInputPlaceholder?: string
+  onClickCheckbox?: (id: string) => void
+  defaultValue?: string[]
+  selected: Set<string>
+  name?: string
+  className?: string
 }
 
 const CheckboxFiltersGroup: React.FC<Props> = ({
@@ -22,19 +25,36 @@ const CheckboxFiltersGroup: React.FC<Props> = ({
   items,
   defaultItems,
   limit = 5,
+  loading,
   searchInputPlaceholder = 'Поиск...',
-  className,
-  onChange,
+  onClickCheckbox,
   defaultValue,
+  selected,
+  name,
+  className,
 }) => {
   const [showAll, setShowAll] = useState(false)
   const [searchValue, setSearchValue] = useState('')
 
   const list = showAll 
     ? items.filter(item => item.text.toLowerCase().includes(searchValue.toLowerCase())) 
-    : defaultItems.slice(0, limit)
+    : (defaultItems || items).slice(0, limit)
 
   const onChangeSearchInput = (e: React.ChangeEvent<HTMLInputElement>) => setSearchValue(e.target.value)
+
+  if (loading) {
+    return (
+      <div className={className}>
+        <p className="font-bold mb-3">{title}</p>
+        {
+          ...Array(limit).fill(0).map((_, index) => (
+            <Skeleton key={index} className="h-6 mb-4 rounded-[8px]" />
+          ))
+        }
+        <Skeleton className="w-28 h-6 mb-4 rounded-[8px]" />
+      </div>
+    )
+  }
 
   return (
     <div className={className}>
@@ -43,7 +63,7 @@ const CheckboxFiltersGroup: React.FC<Props> = ({
         <div className="mb-5">
           <Input
             placeholder={searchInputPlaceholder} 
-            // value={searchValue}
+            value={searchValue}
             className='bg-gray-50 border-none' 
             onChange={onChangeSearchInput}
           />
@@ -56,9 +76,10 @@ const CheckboxFiltersGroup: React.FC<Props> = ({
             key={index}
             text={item.text}
             value={item.value}
-            checked={false}
+            checked={selected.has(item.value)}
             endAdornment={item.endAdornment}
-            onCheckedChange={(ids) => console.log(ids)}
+            onCheckedChange={() => onClickCheckbox?.(item.value)}
+            name={name}
           />
         ))}
       </div>

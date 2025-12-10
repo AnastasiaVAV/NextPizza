@@ -3,6 +3,8 @@ export { default as Header } from './Header'
 export { default as Title } from './Title'
 export { default as Categories } from './Categories'
 
+
+export { default as SearchInput } from './SearchInput'
 export { default as SortPopup } from './SortPopup'
 export { default as TopBar } from './TopBar'
 
