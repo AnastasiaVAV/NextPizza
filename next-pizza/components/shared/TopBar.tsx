@@ -3,12 +3,14 @@ import React from 'react'
 import SortPopup from './SortPopup'
 import Categories from './Categories'
 import Container from './Container'
+import { Category } from '@prisma/client'
 
 interface Props {
+  categories: Category[]
   className?: string
 }
 
-const TopBar: React.FC<Props> = ({ className }) => {
+const TopBar: React.FC<Props> = ({ categories, className }) => {
   return (
     <div 
       className={cn(
@@ -17,7 +19,7 @@ const TopBar: React.FC<Props> = ({ className }) => {
       )}
     >
       <Container className="flex items-center justify-between">
-        <Categories />
+        <Categories items={categories} />
         <SortPopup />
       </Container>
     </div>
