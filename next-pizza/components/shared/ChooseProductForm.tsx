@@ -13,7 +13,7 @@ interface Props {
 
 
 const ChooseProductForm: React.FC<Props> = ({ imageUrl, name, onClickAdd, className }) => {
-  const textDetails = '30 смб традиционное тесто 30'
+  const textDetails = '30 см, традиционное тесто 30'
   const totalPrice = '350'
   
   return (
