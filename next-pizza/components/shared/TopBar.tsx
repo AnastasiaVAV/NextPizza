@@ -1,4 +1,4 @@
-import { cn } from '@/shared/lib/utils'
+import { cn } from '@/lib/utils'
 import React from 'react'
 import SortPopup from './SortPopup'
 import Categories from './Categories'

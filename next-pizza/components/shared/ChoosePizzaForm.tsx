@@ -1,8 +1,8 @@
+import { cn } from '@/lib/utils'
 import React from 'react'
 import Title from './Title'
 import { Button } from '../ui'
 import PizzaImage from './PizzaImage'
-import { cn } from '@/shared/lib/utils'
 
 interface Props {
   imageUrl: string;

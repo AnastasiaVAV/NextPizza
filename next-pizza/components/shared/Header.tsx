@@ -1,12 +1,11 @@
 import React from 'react'
-import { cn } from '@/shared/lib/utils'
+import { cn } from '@/lib/utils'
 import Image from 'next/image'
 
+import { Container, SearchInput } from '@/components/shared'
 import { Button } from '../ui'
 import { ArrowRight, ShoppingCart, User } from 'lucide-react'
 import Link from 'next/link'
-import Container from './Container'
-import SearchInput from './SearchInput'
 
 interface Props {
   className?: string
