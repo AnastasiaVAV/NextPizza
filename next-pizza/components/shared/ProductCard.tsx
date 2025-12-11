@@ -26,7 +26,7 @@ const ProductCard: React.FC<Props> = ({
           <img className="w-[215px] h-[215px]" src={imageUrl} alt={name} />
         </div>
 
-        <Title text={name} size='sm' className='mb-1 mt-3' />
+        <Title text={name} size='sm' className='font-bold mb-1 mt-3' />
         <p className="text-sm text-gray-400">
           Цыпленок, моцарелла, сыры чеддер и пармезан, сырный соус, томаты, соус альфредо, чеснок
         </p>
