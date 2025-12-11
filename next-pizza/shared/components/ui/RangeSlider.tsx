@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import * as SliderPrimitive from '@radix-ui/react-slider'
 
-import { cn } from '@/lib/utils'
+import { cn } from '@/shared/lib/utils'
 
 type SliderProps = {
   className?: string;
@@ -23,10 +23,10 @@ const RangeSlider = React.forwardRef(
     const initialValue = Array.isArray(value) ? value : [min, max]
     const [localValues, setLocalValues] = useState(initialValue)
 
-    React.useEffect(() => {
+    useEffect(() => {
       // Update localValues when the external value prop changes
       setLocalValues(Array.isArray(value) ? value : [min, max])
-    }, [min, max, value])
+    }, [min, max, value, setLocalValues])
 
     const handleValueChange = (newValues: number[]) => {
       setLocalValues(newValues)

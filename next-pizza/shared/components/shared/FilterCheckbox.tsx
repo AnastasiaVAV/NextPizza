@@ -1,5 +1,5 @@
 import React from 'react'
-import { Checkbox } from '@/components/ui'
+import { Checkbox } from '../ui'
 
 export interface FilterCheckboxProps {
   text: string;

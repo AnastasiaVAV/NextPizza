@@ -4,7 +4,7 @@ import React from 'react'
 import Title from './Title'
 import { Input, RangeSlider } from '../ui'
 import CheckboxFiltersGroup from './CheckboxFiltersGroup'
-import { useIngredients, useFilters, useQueryFilters } from '@/hooks'
+import { useFilters, useIngredients, useQueryFilters } from '@/shared/hooks'
 
 interface Props {
   className?: string

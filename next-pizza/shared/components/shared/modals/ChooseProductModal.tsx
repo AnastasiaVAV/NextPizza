@@ -1,13 +1,13 @@
 'use client'
 
-import { Dialog } from '@/components/ui'
-import { DialogContent } from '@/components/ui/dialog'
-import { cn } from '@/lib/utils'
+import { cn } from '@/shared/lib/utils'
 import React from 'react'
 import { useRouter } from 'next/navigation'
 import ChooseProductForm from '../ChooseProductForm'
 import { ProductWithRelations } from '@/@types/prisma'
 import ChoosePizzaForm from '../ChoosePizzaForm'
+import { Dialog } from '../../ui'
+import { DialogContent } from '../../ui/dialog'
 
 interface Props {
   product: ProductWithRelations
