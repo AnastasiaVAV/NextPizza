@@ -1,4 +1,5 @@
 import './globals.css'
+import toast, { Toaster } from 'react-hot-toast'
 import { Nunito } from 'next/font/google'
 
 const nunito = Nunito({
@@ -27,6 +28,7 @@ export default function RootLayout ({
       <body className="font-nunito">
         {/* <body className={nunito.className}> */}
         {children}
+        <Toaster />
       </body>
     </html>
   )

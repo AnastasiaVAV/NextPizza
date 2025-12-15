@@ -35,7 +35,7 @@ export default async function ProductPage ({ params }: { params: Promise<{ id: s
                 disabled: true,
               },
             ]}
-            selectedValue='2'
+            value='2'
           />
         </div>
       </div>

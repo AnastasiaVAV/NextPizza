@@ -1,3 +1,8 @@
 export { calcTotalPizzaPrice } from './calcTotalPizzaPrice'
+export { calcCartItemTotalPrice } from './calcCartItemTotalPrice'
 export { getAvailablePizzaSizes } from './getAvailablePizzaSizes'
 export { getPizzaDetails } from './getPizzaDetails'
+export { getCartItemDetails } from './getCartItemDetails'
+export { getCartDetails } from './getCartDetails'
+export { updateCartTotalAmount } from './updateCartTotalAmount'
+export { findOrCreateCart } from './findOrCreateCart'

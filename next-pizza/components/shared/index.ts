@@ -26,4 +26,9 @@ export { default as ChoosePizzaForm } from './ChoosePizzaForm'
 export {  default as CartButton } from './CartButton'
 export { default as CartDrawer } from './CartDrawer'
 
+export { default as CartDrawerItem } from './CartDrawerItem'
+
+export { default as CountButton } from './CountButton'
+export { default as CountIconButton } from './CountIconButton'
+
 export * from './modals'

@@ -17,25 +17,26 @@ interface Props {
   name: string;
   ingredients: Ingredient[];
   items: ProductItem[];
-  onClickAddCart?: VoidFunction;
+  onSubmit: (itemId: number, ingredients: number[]) => void;
+  loading?: boolean;
   className?: string;
 }
 
 const ChoosePizzaForm: React.FC<Props> = ({ 
-  imageUrl, 
-  name, 
-  ingredients, 
-  items, 
-  onClickAddCart, 
+  imageUrl,
+  name,
+  ingredients,
+  items,
+  onSubmit,
+  loading,
   className,
 }) => {
-  const {  size, type, selectedIngredients, availableSizes, setSize, setType, addIngredient } = usePizzaOptions(items)
+  const {  size, type, selectedIngredients, availableSizes, currentItemId, setSize, setType, addIngredient } = usePizzaOptions(items)
 
   const {  textDetails, totalPrice } = getPizzaDetails(type, size, items, ingredients, selectedIngredients)
   
   const handleClickAdd = () => {
-    onClickAddCart?.()
-    console.log({ size, type, selectedIngredients })
+    if (currentItemId) onSubmit(currentItemId, Array.from(selectedIngredients))
   }
   
   return (
@@ -79,6 +80,7 @@ const ChoosePizzaForm: React.FC<Props> = ({
         <Button
           className="h-[55px] px-10 text-base rounded-[18px] w-full mt-10"
           onClick={handleClickAdd}
+          loading={loading}
         >
           Добавить в корзину за {totalPrice} ₽
         </Button>
