@@ -6,10 +6,11 @@ import Title from './Title'
 import { cn } from '@/lib/utils'
 import ProductCard from './ProductCard'
 import { useCategoryStore } from '@/store'
+import { ProductWithRelations } from '@/@types/prisma'
 
 interface Props {
   title: string;
-  items: any[];
+  items: ProductWithRelations[];
   categoryId: number;
   className?: string;
   listClassName?: string;
@@ -45,6 +46,7 @@ const ProductsGroupList: React.FC<Props> = ({
             name={product.name}
             price={product.items[0].price}
             imageUrl={product.imageUrl}
+            ingredients={product.ingredients}
           />
         ))}
       </div>

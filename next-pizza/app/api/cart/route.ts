@@ -55,12 +55,11 @@ export async function POST (request: NextRequest) {
       where: {
         cartId: userCart.id,
         productItemId: data.productItemId,
-        ingredients: {
+        ingredients: { // есть косяк в добавлении одного и того же товара в корзину (с одинаковыми ингредиентами) (тайминг 15:20)
           every: {
-            id: {
-              in: data.ingredients,
-            },
+            id: { in: data.ingredients },
           },
+          some: {}, // частичный костыль
         },
       },
     })
@@ -75,17 +74,18 @@ export async function POST (request: NextRequest) {
         },
       })
     }
-
-    await prisma.cartItem.create({
-      data: {
-        cartId: userCart.id,
-        productItemId: data.productItemId,
-        quantity: 1,
-        ingredients: {
-          connect: data.ingredients?.map(id => ({ id })),
+    else {
+      await prisma.cartItem.create({
+        data: {
+          cartId: userCart.id,
+          productItemId: data.productItemId,
+          quantity: 1,
+          ingredients: {
+            connect: data.ingredients?.map(id => ({ id })),
+          },
         },
-      },
-    })
+      })
+    }
 
     const updatedUserCart = await updateCartTotalAmount(token)
     const response = NextResponse.json(updatedUserCart)

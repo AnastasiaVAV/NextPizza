@@ -1,5 +1,5 @@
 import { useSearchParams } from 'next/navigation'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useSet } from 'react-use'
 
 interface PriceProps {
@@ -50,15 +50,18 @@ export const useFilters = (): ReturnProps => {
 
   const [selectedIngredients, { toggle: setSelectedIngredients }] = useSet(new Set<string>(searchParams.get('ingredients')?.split(',')))
 
-  return {
-    pizzaTypes,
-    setPizzaTypes,
-    sizes,
-    setSizes,
-    prices,
-    setPrices,
-    updatePrice,
-    selectedIngredients,
-    setSelectedIngredients,
-  }
+  return useMemo(
+    () => ({
+      pizzaTypes,
+      setPizzaTypes, 
+      sizes,
+      setSizes,
+      prices,
+      setPrices,
+      updatePrice,
+      selectedIngredients,
+      setSelectedIngredients,
+    }),
+    [sizes, setPizzaTypes, pizzaTypes, selectedIngredients, prices, setSelectedIngredients, setSizes],
+  )
 }

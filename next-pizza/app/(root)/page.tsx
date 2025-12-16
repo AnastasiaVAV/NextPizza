@@ -1,18 +1,13 @@
 import { Container, Filters, ProductsGroupList, Title, TopBar } from '@/components/shared'
-import { prisma } from '@/prisma/prisma-client'
+import { findPizzas } from '@/lib'
+import { GetSearchParams } from '@/lib/findPizzas'
 import { Suspense } from 'react'
 
-export default async function Home () {
-  const categories = await prisma.category.findMany({
-    include: {
-      products: {
-        include: {
-          items: true,
-          ingredients: true,
-        },
-      },
-    },
-  })
+export default async function Home (
+  { searchParams }: { searchParams: Promise<GetSearchParams> },
+) {
+  const params = await searchParams
+  const categories = await findPizzas(params)
   
   return (
     <>

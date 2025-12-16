@@ -17,6 +17,7 @@ const CartDrawerItem: React.FC<Props> = ({
   price,
   quantity,
   details,
+  disabled,
   onClickCountButton,
   onClickRemove,
   className,
@@ -25,6 +26,7 @@ const CartDrawerItem: React.FC<Props> = ({
     <div
       className={cn(
         'flex bg-white p-5 gap-6',
+        { 'opacity-50 pointer-events-none': disabled },
         className,
       )}
     >

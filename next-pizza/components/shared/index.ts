@@ -31,4 +31,6 @@ export { default as CartDrawerItem } from './CartDrawerItem'
 export { default as CountButton } from './CountButton'
 export { default as CountIconButton } from './CountIconButton'
 
+export { default as ProductForm } from './ProductForm'
+
 export * from './modals'
