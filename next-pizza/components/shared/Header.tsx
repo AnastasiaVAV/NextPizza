@@ -1,19 +1,43 @@
-import React from 'react'
-import { cn } from '@/lib/utils'
-import Image from 'next/image'
+'use client'
 
+import React, { useEffect } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
+import Image from 'next/image'
+import Link from 'next/link'
+
+import { cn } from '@/lib/utils'
 import { CartButton, Container, SearchInput } from '@/components/shared'
 import { Button } from '../ui'
 import { User } from 'lucide-react'
-import Link from 'next/link'
+import toast from 'react-hot-toast'
 
 interface Props {
+  hasSearch?: boolean
+  hasCart?: boolean
   className?: string
 }
 
-const Header: React.FC<Props> = ({ className }) => {
+const Header: React.FC<Props> = ({ hasSearch = true, hasCart = true, className }) => {
+  const router = useRouter()
+  const searchParams = useSearchParams()
+  
+  useEffect(() => {
+    let toastMessage = ''
+
+    if (searchParams.has('paid')) toastMessage = 'Заказ успешно оплачен! Информация отправлена на почту.'
+
+    if (toastMessage) {
+      setTimeout(() => {
+        router.replace('/')
+        toast.success(toastMessage, {
+          duration: 3000,
+        })
+      }, 1000)
+    }
+  }, [searchParams, router])
+
   return (
-    <header className={cn('border border-b', className)}>
+    <header className={cn('border-b', className)}>
       <Container className='flex items-center justify-between py-8'>
         {/* левая часть */}
         <Link href='/'>
@@ -26,9 +50,12 @@ const Header: React.FC<Props> = ({ className }) => {
           </div>
         </Link>
 
-        <div className="mx-10 flex-1">
-          <SearchInput></SearchInput>
-        </div>
+        {hasSearch && (
+          <div className="mx-10 flex-1">
+            <SearchInput></SearchInput>
+          </div>
+        )}
+        
 
         {/* правая часть */}
         <div className="flex items-center gap-3">
@@ -37,9 +64,11 @@ const Header: React.FC<Props> = ({ className }) => {
             Войти
           </Button>
 
-          <div>
-            <CartButton />
-          </div>
+          {hasCart && (
+            <div>
+              <CartButton />
+            </div>
+          )}
         </div>
       </Container>
     </header>

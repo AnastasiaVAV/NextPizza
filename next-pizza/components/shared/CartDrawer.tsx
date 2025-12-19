@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
@@ -8,26 +8,19 @@ import { Button, Sheet } from '../ui'
 import { SheetClose, SheetContent, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from '../ui/sheet'
 import CartDrawerItem from './CartDrawerItem'
 import { getCartItemDetails } from '@/lib'
-import { useCartStore } from '@/store'
 import { PizzaSize, PizzaType } from '@/constants/pizza'
 import Title from './Title'
 import { cn } from '@/lib/utils'
+import { useCart } from '@/hooks'
 
 interface Props {
   className?: string
 }
 
 const CartDrawer: React.FC<React.PropsWithChildren<Props>> = ({ children, className }) => {
-  const totalAmount = useCartStore(state => state.totalAmount)
-  const items = useCartStore(state => state.items)
-  const fetchCartItems = useCartStore(state => state.fetchCartItems)
-  const updateItemQuantity = useCartStore(state => state.updateItemQuantity)
-  const removeCartItem = useCartStore(state => state.removeCartItem)
-
-  useEffect(() => {
-    fetchCartItems()
-  }, [fetchCartItems])
-
+  const { totalAmount, items, updateItemQuantity, removeCartItem } = useCart()
+  const [redirecting, setRedirecting] = useState(false)
+  
   const onClickCountButton = (id: number, quantity: number, type: 'plus' | 'minus') => {
     const newQuantity = type === 'plus' ? quantity + 1 : quantity - 1
     updateItemQuantity(id, newQuantity)
@@ -98,7 +91,10 @@ const CartDrawer: React.FC<React.PropsWithChildren<Props>> = ({ children, classN
                   <Link href="/checkout">
                     <Button
                       type="submit"
-                      className="w-full h-12 text-base">
+                      className="w-full h-12 text-base"
+                      loading={redirecting}
+                      onClick={() => setRedirecting(true)}
+                    >
                       Оформить заказ
                       <ArrowRight className="w-5 ml-2" />
                     </Button>
