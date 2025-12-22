@@ -1,3 +1,5 @@
+export { default as Providers } from './Providers'
+
 export { default as Container } from './Container'
 export { default as Header } from './Header'
 export { default as Title } from './Title'
@@ -42,6 +44,12 @@ export { default as ErrorText } from './ErrorText'
 export { default as ClearButton } from './ClearButton'
 export { default as AddressInput } from './AddressInput'
 export { default as CheckoutItemSkeleton } from './CheckoutItemSkeleton'
+
+export { default as ProfileButton } from './ProfileButton'
+export { default as ProfileForm } from './ProfileForm'
+
+export { default as InfoBlock } from './InfoBlock'
+export { default as Stories } from './Stories'
 
 export * from './modals'
 export * from './form'

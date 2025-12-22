@@ -1,4 +1,4 @@
-import { Container, Filters, ProductsGroupList, Title, TopBar } from '@/components/shared'
+import { Container, Filters, ProductsGroupList, Stories, Title, TopBar } from '@/components/shared'
 import { findPizzas } from '@/lib'
 import { GetSearchParams } from '@/lib/findPizzas'
 import { Suspense } from 'react'
@@ -16,6 +16,8 @@ export default async function Home (
       </Container>
 
       <TopBar categories={categories.filter(category => category.products.length > 0)} />
+
+      <Stories />
 
       <Container className='mt-10 pb-14'>
         <div className='flex gap-[80px]'>

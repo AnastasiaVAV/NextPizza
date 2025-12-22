@@ -1,15 +1,14 @@
 'use client'
 
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
 
 import { cn } from '@/lib/utils'
-import { CartButton, Container, SearchInput } from '@/components/shared'
-import { Button } from '../ui'
-import { User } from 'lucide-react'
+import { CartButton, Container, ProfileButton, SearchInput } from '@/components/shared'
 import toast from 'react-hot-toast'
+import { AuthModal } from './modals/authModal'
 
 interface Props {
   hasSearch?: boolean
@@ -20,11 +19,14 @@ interface Props {
 const Header: React.FC<Props> = ({ hasSearch = true, hasCart = true, className }) => {
   const router = useRouter()
   const searchParams = useSearchParams()
+  const [openAuthModal, setOpenAuthModal] = useState(false)
   
   useEffect(() => {
     let toastMessage = ''
 
     if (searchParams.has('paid')) toastMessage = 'Заказ успешно оплачен! Информация отправлена на почту.'
+    
+    if (searchParams.has('verified')) toastMessage = 'Почта успешно подтверждена!'
 
     if (toastMessage) {
       setTimeout(() => {
@@ -52,17 +54,14 @@ const Header: React.FC<Props> = ({ hasSearch = true, hasCart = true, className }
 
         {hasSearch && (
           <div className="mx-10 flex-1">
-            <SearchInput></SearchInput>
+            <SearchInput />
           </div>
         )}
         
-
         {/* правая часть */}
         <div className="flex items-center gap-3">
-          <Button variant="outline" className='flex items-center gap-1'>
-            <User size={16} />
-            Войти
-          </Button>
+          <AuthModal open={openAuthModal} onClose={() => setOpenAuthModal(false)} />
+          <ProfileButton onClickSignIn={() => setOpenAuthModal(true)} />
 
           {hasCart && (
             <div>
