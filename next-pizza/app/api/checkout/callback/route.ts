@@ -6,8 +6,6 @@ import { CartItemDTO } from '@/services/dto/cart.dto'
 import { OrderStatus } from '@prisma/client'
 import { NextRequest, NextResponse } from 'next/server'
 
-// почему-то не меняется статус у заказа в призма студио (видео 19:30)
-
 export async function POST (request: NextRequest) {
   try {
     const body = (await request.json()) as PaymentCallbackData
@@ -18,12 +16,7 @@ export async function POST (request: NextRequest) {
       },
     })
 
-    if (!order) {
-      console.log('Order not found:', body.object.metadata.order_id)
-      return NextResponse.json({ error: 'Order not found' })
-    }
-
-    console.log('Order found:', order.id, 'Status:', body.object.status)
+    if (!order) return NextResponse.json({ error: 'Order not found' })
 
     const isSucceeded = body.object.status === 'succeeded'
 
@@ -47,10 +40,8 @@ export async function POST (request: NextRequest) {
     } else {
       // Письмо о неуспешной оплате
     }
-    // return NextResponse.json({ ok: true })
   } catch (error) {
     console.log('[Checkout Callback] Error:', error)
     return NextResponse.json({ error: 'Server error' })
   }
 }
-
