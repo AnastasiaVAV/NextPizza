@@ -18,7 +18,7 @@ const ProductForm: React.FC<Props> = ({ product, onSubmit: _onSubmit }) => {
   const addCartItem = useCartStore(state => state.addCartItem)
   const loading = useCartStore(state => state.loading)
   
-  const onSubmit = async (productItemId: number, ingredients: number[]) => {
+  const onSubmit = async (productItemId?: number, ingredients?: number[]) => {
     try {
       const itemid = productItemId ?? firstItem.id
   
