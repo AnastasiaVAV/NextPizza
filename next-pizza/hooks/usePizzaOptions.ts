@@ -30,7 +30,7 @@ export const usePizzaOptions = (items: ProductItem[]): ReturnProps => {
     const isAvailableSize = availableSizes?.find(item => Number(item.value) === size && !item.disabled)
     const availableSize = availableSizes?.find(item => !item.disabled)
   
-    if (!isAvailableSize) setSize(Number(availableSize.value) as PizzaSize)
+    if (!isAvailableSize && availableSize) setSize(Number(availableSize.value) as PizzaSize)
   }, [type])
 
   return {
