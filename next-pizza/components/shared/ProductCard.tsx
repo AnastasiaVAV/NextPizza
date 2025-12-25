@@ -24,7 +24,7 @@ const ProductCard: React.FC<Props> = ({
 }) => {
   return (
     <div className={className}>
-      <Link href={`/product/${id}`}>
+      <Link href={`/product/${id}`} scroll={false} className='h-full flex flex-col'>
         <div className="flex justify-center p-6 bg-secondary rounded-lg h-[260px]">
           <img className="w-[215px] h-[215px]" src={imageUrl} alt={name} />
         </div>
@@ -34,7 +34,7 @@ const ProductCard: React.FC<Props> = ({
           {ingredients.map(ingredient => ingredient.name).join(', ')}
         </p>
 
-        <div className="flex justify-between items-center mt-4">
+        <div className="flex-1 flex justify-between items-end mt-4">
           <span className="text-[20px]">
             от <b>{price} ₽</b>
           </span>

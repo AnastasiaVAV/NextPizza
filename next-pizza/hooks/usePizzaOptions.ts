@@ -2,8 +2,7 @@ import { Variant } from '@/components/shared/GroupVariants'
 import { PizzaSize, PizzaType } from '@/constants/pizza'
 import { getAvailablePizzaSizes } from '@/lib'
 import { ProductItem } from '@prisma/client'
-import React from 'react'
-import { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { useSet } from 'react-use'
 
 interface ReturnProps {

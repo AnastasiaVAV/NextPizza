@@ -11,7 +11,7 @@ interface Props extends CartItemProps {
 }
 
 const CartDrawerItem: React.FC<Props> = ({
-  id,
+  // id,
   imageUrl,
   name,
   price,
@@ -30,7 +30,7 @@ const CartDrawerItem: React.FC<Props> = ({
         className,
       )}
     >
-      <Image src={imageUrl} />
+      <Image src={imageUrl} alt={name} />
 
       <div className='flex-1'>
         <Info name={name} details={details} />

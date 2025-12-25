@@ -1,4 +1,3 @@
-import { Ingredient } from '@prisma/client'
 import { useSet } from 'react-use'
 
 interface ReturnProps {

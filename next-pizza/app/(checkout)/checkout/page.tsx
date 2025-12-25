@@ -10,11 +10,13 @@ import toast from 'react-hot-toast'
 import { useEffect, useState } from 'react'
 import { useSession } from 'next-auth/react'
 import { Api } from '@/services/api-client'
+import { useRouter } from 'next/navigation'
 
 export default function CheckoutPage () {
   const { totalAmount, items, loading, updateItemQuantity, removeCartItem } = useCart()
   const [submitting, setSubmitting] = useState(false)
   const { data: session } = useSession()
+  const router = useRouter()
 
   const form = useForm<CheckoutFormValues>({
     resolver: zodResolver(checkoutFormSchema),
@@ -43,7 +45,6 @@ export default function CheckoutPage () {
 
   const onSubmit = async (data: CheckoutFormValues) => {
     try {
-      console.log('data to submit:', data)
       setSubmitting(true)
       const url = await createOrder(data)
 
@@ -52,11 +53,12 @@ export default function CheckoutPage () {
       })
 
       if (url) {
-        location.href = url
+        // location.href = url
+        router.push(url)
       }
     } catch (err) {
       setSubmitting(false)
-      console.log(err)
+      console.error(err)
       toast.error('Не удалось создать заказ', {
         icon: '❌',
       })

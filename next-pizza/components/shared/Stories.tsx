@@ -7,6 +7,7 @@ import Container from './Container'
 import { IStory } from '@/services/stories'
 import { Api } from '@/services/api-client'
 import ReactStories from 'react-insta-stories'
+import { Skeleton } from '../ui'
 
 interface Props {
   className?: string;
@@ -26,6 +27,18 @@ const Stories: React.FC<Props> = ({ className }) => {
     fetchStories()
   }, [])
 
+  useEffect(() => {
+    if (open) {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = ''
+    }
+
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [open])
+
   const onClickStory = (story: IStory) => {
     setSelectedStory(story)
 
@@ -37,9 +50,9 @@ const Stories: React.FC<Props> = ({ className }) => {
       <Container className={cn('flex items-center justify-between gap-2 my-10', className)}>
         {stories.length === 0 &&
           [...Array(6)].map((_, index) => (
-            // можно заменить на скелетон (компонент)
-            <div key={index} className="w-[200px] h-[250px] bg-gray-200 rounded-md animate-pulse" />
-          ))}
+            <Skeleton key={index} className="w-[200px] h-[250px]" />
+          ))
+        }
 
         {stories.map((story) => (
           <img
@@ -49,11 +62,15 @@ const Stories: React.FC<Props> = ({ className }) => {
             height={250}
             width={200}
             src={story.previewImageUrl}
+            alt='story'
           />
         ))}
 
         {open && (
-          <div className="absolute left-0 top-0 w-full h-full bg-black/80 flex items-center justify-center z-30">
+          <div
+            className="absolute left-0 top-0 w-full h-full bg-black/80 flex items-center justify-center z-30"
+            onClick={() => setOpen(false)}
+          >
             <div className="relative" style={{ width: 520 }}>
               <button className="absolute -right-10 -top-5 z-30" onClick={() => setOpen(false)}>
                 <X className="absolute top-0 right-0 w-8 h-8 text-white/50" />

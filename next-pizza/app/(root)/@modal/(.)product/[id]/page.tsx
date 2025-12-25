@@ -20,23 +20,3 @@ export default async function ProductModalPage ({ params }: { params: Promise<{ 
     <ChooseProductModal product={product} />
   )
 }
-
-// 'use client'
-
-// export default function ProductModalPage () {
-//   console.log('MODAL IS RENDERING')
-  
-//   return (
-//     <div style={{
-//       position: 'fixed',
-//       top: '50px',
-//       left: '50px',
-//       backgroundColor: 'red',
-//       color: 'white',
-//       padding: '20px',
-//       zIndex: 9999,
-//     }}>
-//       11111111111111111111
-//     </div>
-//   )
-// }

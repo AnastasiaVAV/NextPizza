@@ -14,7 +14,10 @@ interface Props {
   onClickLogin?: VoidFunction;
 }
 
-const RegisterForm: React.FC<Props> = ({ onClose, onClickLogin }) => {
+const RegisterForm: React.FC<Props> = ({ 
+  onClose,
+  // onClickLogin,
+}) => {
   const form = useForm<TFormRegisterValues>({
     resolver: zodResolver(formRegisterSchema),
     defaultValues: {

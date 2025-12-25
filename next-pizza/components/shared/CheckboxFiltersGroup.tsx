@@ -28,7 +28,7 @@ const CheckboxFiltersGroup: React.FC<Props> = ({
   loading,
   searchInputPlaceholder = 'Поиск...',
   onClickCheckbox,
-  defaultValue,
+  // defaultValue,
   selected,
   name,
   className,

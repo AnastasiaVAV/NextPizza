@@ -28,6 +28,8 @@ const eslintConfig = defineConfig([
       '@stylistic/js/indent': ['error', 2],
       '@stylistic/js/space-before-function-paren': ['error', 'always'],
       '@stylistic/js/space-before-blocks': ['error', 'always'],
+
+      // 'jsx-a11y/alt-text': 'off',
     },
   },
 ])
