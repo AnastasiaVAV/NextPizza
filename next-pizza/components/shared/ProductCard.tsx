@@ -1,9 +1,12 @@
+'use client'
+
 import Link from 'next/link'
 import React from 'react'
 import Title from './Title'
 import { Button } from '../ui'
 import { Plus } from 'lucide-react'
 import { Ingredient } from '@prisma/client'
+import { useCart } from '@/hooks'
 
 interface Props {
   id: number;
@@ -22,6 +25,9 @@ const ProductCard: React.FC<Props> = ({
   ingredients,
   className,
 }) => {
+  const  { items } = useCart()
+  console.log(items)
+
   return (
     <div className={className}>
       <Link href={`/product/${id}`} scroll={false} className='h-full flex flex-col'>
@@ -38,10 +44,20 @@ const ProductCard: React.FC<Props> = ({
           <span className="text-[20px]">
             от <b>{price} ₽</b>
           </span>
-          <Button variant='secondary' className='text-base font-bold'>
-            <Plus size={20} className='mr-1' />
-            Добавить
-          </Button>
+          {
+            items.find(item => item.name === name)
+              ? (
+                <Button className="text-base font-bold">
+                  В корзине
+                </Button>
+              )
+              : (
+                <Button variant='secondary' className='text-base font-bold'>
+                  <Plus size={20} className='mr-1' />
+                  Добавить
+                </Button>
+              )
+          }
         </div>
       </Link>
     </div>

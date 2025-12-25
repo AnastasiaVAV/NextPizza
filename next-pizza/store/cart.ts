@@ -26,7 +26,7 @@ export interface CartState {
 
 export const useCartStore = create<CartState>((
   set,
-  // get,
+  get,
 ) => ({
   items: [],
   error: false,

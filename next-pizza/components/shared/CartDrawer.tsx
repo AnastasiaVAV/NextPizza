@@ -7,7 +7,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Button, Sheet } from '../ui'
 import { SheetClose, SheetContent, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from '../ui/sheet'
 import CartDrawerItem from './CartDrawerItem'
-import { getCartItemDetails } from '@/lib'
+import { declensionOfItems, getCartItemDetails } from '@/lib'
 import { PizzaSize, PizzaType } from '@/constants/pizza'
 import Title from './Title'
 import { cn } from '@/lib/utils'
@@ -26,6 +26,8 @@ const CartDrawer: React.FC<React.PropsWithChildren<Props>> = ({ children, classN
     updateItemQuantity(id, newQuantity)
   }
 
+  const wordOfItems = declensionOfItems(items.length)
+
   return (
     <div className={className}>
       <Sheet>
@@ -35,7 +37,7 @@ const CartDrawer: React.FC<React.PropsWithChildren<Props>> = ({ children, classN
             {totalAmount > 0 && (
               <SheetHeader>
                 <SheetTitle>
-                  В корзине <span className="font-bold">{items.length} товара</span>
+                  В корзине <span className="font-bold">{items.length} {wordOfItems}</span>
                 </SheetTitle>
               </SheetHeader>
             )}
