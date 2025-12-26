@@ -5,16 +5,17 @@ import Title from './Title'
 import { Input, RangeSlider } from '../ui'
 import CheckboxFiltersGroup from './CheckboxFiltersGroup'
 import { useIngredients, useFilters, useQueryFilters } from '@/hooks'
+import { useTranslations } from 'next-intl'
 
 interface Props {
   className?: string
 }
 
-
 const Filters: React.FC<Props> = ({ className }) => {
   const { ingredients, loading } = useIngredients()
   const filters = useFilters()
   useQueryFilters(filters)
+  const t = useTranslations('filters')
 
   const items = ingredients.map(ingredient => ({
     text: ingredient.name,
@@ -23,38 +24,38 @@ const Filters: React.FC<Props> = ({ className }) => {
 
   return (
     <div className={className}>
-      <Title text='Фильтрация' size='sm' className='font-bold mb-5' />
+      <Title text={t('title')} size='sm' className='font-bold mb-5' />
 
       {/* Type */}
       <CheckboxFiltersGroup
-        title="Тип теста"
+        title={t('type.title')}
         name="pizzaTypes"
         className="mb-5"
         onClickCheckbox={filters.setPizzaTypes}
         selected={filters.pizzaTypes}
         items={[
-          { text: 'Тонкое', value: '1' },
-          { text: 'Традиционное', value: '2' },
+          { text: t('type.thin'), value: '1' },
+          { text: t('type.traditional'), value: '2' },
         ]}
       />
 
       {/* Size */}
       <CheckboxFiltersGroup
-        title="Размеры"
+        title={t('size.title')}
         name="sizes"
         className="mb-5"
         onClickCheckbox={filters.setSizes}
         selected={filters.sizes}
         items={[
-          { text: '20 см', value: '20' },
-          { text: '30 см', value: '30' },
-          { text: '40 см', value: '40' },
+          { text: t('size.small'), value: '20' },
+          { text: t('size.medium'), value: '30' },
+          { text: t('size.large'), value: '40' },
         ]}
       />
 
       {/* Price */}
       <div className="mt-5 border-y border-y-neutral-100 py-6 pb-7">
-        <p className="font-bold mb-3">Цена от и до:</p>
+        <p className="font-bold mb-3">{t('price')}</p>
         <div className="flex gap-3 mb-5">
           <Input 
             type="number" 
@@ -86,7 +87,7 @@ const Filters: React.FC<Props> = ({ className }) => {
       <CheckboxFiltersGroup
         className="mt-5"
         name='ingredients'
-        title="Ингредиенты:"
+        title={t('ingredients.title')}
         limit={6}
         loading={loading}
         defaultItems={items.slice(0, 6)}

@@ -2,17 +2,20 @@ import { Container, Filters, ProductsGroupList, Stories, Title, TopBar } from '@
 import { findPizzas } from '@/lib'
 import { GetSearchParams } from '@/lib/findPizzas'
 import { Suspense } from 'react'
+import { getTranslations } from 'next-intl/server'
 
 export default async function Home (
   { searchParams }: { searchParams: Promise<GetSearchParams> },
 ) {
   const params = await searchParams
   const categories = await findPizzas(params)
-  
+
+  const t = await getTranslations('root')
+
   return (
     <>
       <Container className='mt-10'>
-        <Title text='Все пиццы' size='lg' className='font-extrabold' />
+        <Title text={t('title')} size='lg' className='font-extrabold' />
       </Container>
 
       <TopBar categories={categories.filter(category => category.products.length > 0)} />

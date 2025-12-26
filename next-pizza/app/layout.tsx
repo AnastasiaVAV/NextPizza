@@ -1,4 +1,3 @@
-import { Providers } from '@/components/shared'
 import './globals.css'
 import { Nunito } from 'next/font/google'
 
@@ -8,14 +7,13 @@ const nunito = Nunito({
   weight: ['400', '500', '600', '700', '800', '900'],
 })
 
-
 export default function RootLayout ({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="ru">
       <head>
         <link data-rh="true" rel="icon" href="/logo.png" />
         {/* <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,9 +25,7 @@ export default function RootLayout ({
       </head>
       {/* <body className="font-nunito"> */}
       <body className={nunito.className}>
-        <Providers>
-          {children}
-        </Providers>
+        {children}
       </body>
     </html>
   )

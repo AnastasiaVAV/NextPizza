@@ -1,0 +1,41 @@
+{
+  "root": {
+    "slogan": "Can't get any tastier",
+    "title": "All pizzas"
+  },
+  "language": {
+    "ru": "RU",
+    "en": "EN"
+  },
+  "profile": {
+    "profile": "Profile",
+    "signIn": "Log in",
+    "signOut": "Log out",
+    "saveChanges": "Save changes",
+    "title": "Personal information",
+    "email": "Email",
+    "fullName": "Full name",
+    "password": "New password",
+    "passwordRepeat": "Confirm password"
+  },
+  "filters": {
+    "title": "Filters",
+    "type": {
+      "title": "Dough Type:",
+      "thin": "Thin",
+      "traditional": "Traditional"
+    },
+    "size": {
+      "title": "Size:",
+      "small": "20 cm",
+      "medium": "30 cm", 
+      "large": "40 cm"
+    },
+    "price": "Price from and to:",
+    "ingredients": {
+      "title": "Ingredients",
+      "showAll": "Show All",
+      "hidden": "Hide"
+    }
+  }
+}

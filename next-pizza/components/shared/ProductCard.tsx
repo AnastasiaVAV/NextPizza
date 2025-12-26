@@ -26,7 +26,6 @@ const ProductCard: React.FC<Props> = ({
   className,
 }) => {
   const  { items } = useCart()
-  console.log(items)
 
   return (
     <div className={className}>

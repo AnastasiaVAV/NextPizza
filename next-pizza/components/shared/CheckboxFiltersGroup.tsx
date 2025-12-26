@@ -3,6 +3,7 @@
 import React, { useState } from 'react'
 import FilterCheckbox, { FilterCheckboxProps } from './FilterCheckbox'
 import { Input, Skeleton } from '../ui'
+import { useTranslations } from 'next-intl'
 
 type Item = FilterCheckboxProps
 
@@ -35,6 +36,7 @@ const CheckboxFiltersGroup: React.FC<Props> = ({
 }) => {
   const [showAll, setShowAll] = useState(false)
   const [searchValue, setSearchValue] = useState('')
+  const t = useTranslations('filters.ingredients')
 
   const list = showAll 
     ? items.filter(item => item.text.toLowerCase().includes(searchValue.toLowerCase())) 
@@ -91,7 +93,7 @@ const CheckboxFiltersGroup: React.FC<Props> = ({
               className="text-primary mt-3"
               onClick={() => setShowAll(!showAll)}
             >
-              {showAll ? 'Скрыть' : 'Показать все'}
+              {showAll ? t('hidden') : t('showAll')}
             </button>
           </div>
         )
