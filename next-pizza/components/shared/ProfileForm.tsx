@@ -13,15 +13,12 @@ import { formRegisterSchema, TFormRegisterValues } from './modals/authModal/form
 import Container from './Container'
 import Title from './Title'
 import { updateUserInfo } from '@/app/actions'
-import { useTranslations } from 'next-intl'
 
 interface Props {
   data: User;
 }
 
 const ProfileForm: React.FC<Props> = ({ data }) => {
-  const t = useTranslations('profile')
-  
   const form = useForm({
     resolver: zodResolver(formRegisterSchema),
     defaultValues: {
@@ -63,14 +60,14 @@ const ProfileForm: React.FC<Props> = ({ data }) => {
 
       <FormProvider {...form}>
         <form className="flex flex-col gap-5 w-96 mt-10" onSubmit={form.handleSubmit(onSubmit)}>
-          <FormInput name="email" label={t('email')} required />
-          <FormInput name="fullName" label={t('fullName')} required />
+          <FormInput name="email" label="E-Mail" required />
+          <FormInput name="fullName" label="Полное имя" required />
 
-          <FormInput type="password" name="password" label={t('password')} required />
-          <FormInput type="password" name="confirmPassword" label={t('passwordRepeat')} required />
+          <FormInput type="password" name="password" label="Новый пароль" required />
+          <FormInput type="password" name="confirmPassword" label="Повторите пароль" required />
 
           <Button disabled={form.formState.isSubmitting} className="text-base mt-10" type="submit">
-            {t('saveChanges')}
+            Сохранить
           </Button>
 
           <Button
@@ -79,7 +76,7 @@ const ProfileForm: React.FC<Props> = ({ data }) => {
             disabled={form.formState.isSubmitting}
             className="text-base"
             type="button">
-            {t('signOut')}
+            Выйти
           </Button>
         </form>
       </FormProvider>

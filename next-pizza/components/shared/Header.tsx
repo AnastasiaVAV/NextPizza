@@ -6,10 +6,9 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { cn } from '@/lib/utils'
-import { CartButton, Container, LanguageSwitcher, ProfileButton, SearchInput } from '@/components/shared'
+import { CartButton, Container, ProfileButton, SearchInput } from '@/components/shared'
 import toast from 'react-hot-toast'
 import { AuthModal } from './modals/authModal'
-import { useTranslations } from 'next-intl'
 
 interface Props {
   hasSearch?: boolean
@@ -21,7 +20,6 @@ const Header: React.FC<Props> = ({ hasSearch = true, hasCart = true, className }
   const router = useRouter()
   const searchParams = useSearchParams()
   const [openAuthModal, setOpenAuthModal] = useState(false)
-  const t = useTranslations('root')
   
   useEffect(() => {
     let toastMessage = ''
@@ -49,7 +47,7 @@ const Header: React.FC<Props> = ({ hasSearch = true, hasCart = true, className }
             <Image src='/logo.png' alt='logo' width={35} height={35} />
             <div>
               <h1 className='text-2xl uppercase font-black'>Next Pizza</h1>
-              <p className='text-sm text-gray-400 leading-3'>{t('slogan')}</p>
+              <p className='text-sm text-gray-400 leading-3'>вкусней уже некуда</p>
             </div>
           </div>
         </Link>
@@ -59,8 +57,6 @@ const Header: React.FC<Props> = ({ hasSearch = true, hasCart = true, className }
             <SearchInput />
           </div>
         )}
-        
-        <LanguageSwitcher />
         
         {/* правая часть */}
         <div className="flex items-center gap-3">
