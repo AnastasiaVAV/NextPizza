@@ -6,9 +6,17 @@ interface Props {
   className?: string
 }
 
+const EmailDescription = () => {
+  return (
+    <p className="text-xs text-gray-400">
+      В поле email используйте следующую почту – <b>volkovaanastasia301@gmail.com</b>
+    </p>
+  )
+}
+
 const CheckoutPersonalForm: React.FC<Props> = ({ className }) => {
   return (
-    <WhiteBlock title='2. Персональные данные' className={className}>
+    <WhiteBlock title='2. Персональные данные' endAdornment={<EmailDescription />} className={className}>
       <div className="grid grid-cols-2 gap-5">
         <FormInput name="firstName" className="text-base" placeholder="Имя" />
         <FormInput name="lastName" className="text-base" placeholder="Фамилия" />
