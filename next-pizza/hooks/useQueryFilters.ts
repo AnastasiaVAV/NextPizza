@@ -10,7 +10,10 @@ export const useQueryFilters = (filters: Filters) => {
   
   useEffect(() => {
     if (isMounted.current) {
+      const currentParams = Object.fromEntries(searchParams.entries())
+      
       const params = {
+        ...currentParams,
         ...filters.prices,
         pizzaTypes: Array.from(filters.pizzaTypes),
         sizes: Array.from(filters.sizes),

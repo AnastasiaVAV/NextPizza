@@ -17,6 +17,7 @@ export const findPizzas = async (params: GetSearchParams) => {
   const sizes = params.sizes?.split(',').map(Number)
   const pizzaTypes = params.pizzaTypes?.split(',').map(Number)
   const ingredientsIdArr = params.ingredients?.split(',').map(Number)
+  const sorting = params.sortBy
 
   const minPrice = Number(params.priceFrom) || DEFAULT_MIN_PRICE
   const maxPrice = Number(params.priceTo) || DEFAULT_MAX_PRICE
@@ -69,6 +70,26 @@ export const findPizzas = async (params: GetSearchParams) => {
       },
     },
   })
+
+  if (sorting === 'asc') {
+    categories.forEach(category => {
+      category.products.sort((a, b) => {
+        const minA = Math.min(...a.items.map(i => i.price))
+        const minB = Math.min(...b.items.map(i => i.price))
+        return minA - minB
+      })
+    })
+  }
+
+  if (sorting === 'desc') {
+    categories.forEach(category => {
+      category.products.sort((a, b) => {
+        const maxA = Math.max(...a.items.map(i => i.price))
+        const maxB = Math.max(...b.items.map(i => i.price))
+        return maxB - maxA
+      })
+    })
+  }
 
   return categories
 }
