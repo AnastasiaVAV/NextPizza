@@ -18,10 +18,12 @@ const TopBar: React.FC<Props> = ({ categories, className }) => {
         className,
       )}
     >
-      <Container className="flex items-center justify-between">
-        <Categories items={categories} />
-        <SortPopup />
-      </Container>
+      <div className='mx-10'>
+        <Container className="flex items-center justify-between">
+          <Categories items={categories} />
+          <SortPopup />
+        </Container>
+      </div>
     </div>
   )
 }

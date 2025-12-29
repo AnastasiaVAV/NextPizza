@@ -30,8 +30,8 @@ const ProductCard: React.FC<Props> = ({
   return (
     <div className={className}>
       <Link href={`/product/${id}`} scroll={false} className='h-full flex flex-col'>
-        <div className="flex justify-center p-6 bg-secondary rounded-lg h-[260px]">
-          <img className="w-[215px] h-[215px]" src={imageUrl} alt={name} />
+        <div className="flex justify-center p-6 bg-secondary rounded-lg max-h-[260px] max-w-[283px] aspect-[1.08/1] min-h-32">
+          <img className="h-full aspect-square" src={imageUrl} alt={name} />
         </div>
 
         <Title text={name} size='sm' className='font-bold mb-1 mt-3' />

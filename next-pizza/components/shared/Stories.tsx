@@ -46,8 +46,8 @@ const Stories: React.FC<Props> = ({ className }) => {
   }
 
   return (
-    <>
-      <Container className={cn('flex items-center justify-between gap-2 my-10', className)}>
+    <div className='mx-10'>
+      <Container className={cn('flex items-center justify-between gap-2 my-10 overflow-auto scrollbar pb-5', className)}>
         {stories.length === 0 &&
           [...Array(6)].map((_, index) => (
             <Skeleton key={index} className="w-[200px] h-[250px]" />
@@ -87,7 +87,7 @@ const Stories: React.FC<Props> = ({ className }) => {
           </div>
         )}
       </Container>
-    </>
+    </div>
   )
 }
 

@@ -50,6 +50,7 @@ export { default as ProfileForm } from './ProfileForm'
 
 export { default as InfoBlock } from './InfoBlock'
 export { default as Stories } from './Stories'
+export { default as ScrollToTop } from './ScrollToTop'
 
 export * from './modals'
 export * from './form'
