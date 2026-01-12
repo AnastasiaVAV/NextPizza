@@ -6,15 +6,18 @@ import React from 'react'
 import RequiredSymbol from '../RequiredSymbol'
 import ErrorText from '../ErrorText'
 import ClearButton from '../ClearButton'
+import { Eye, EyeOff } from 'lucide-react'
 
 interface Props extends React.InputHTMLAttributes<HTMLInputElement> {
   name: string;
   label?: string;
+  masked?: boolean;
+  setMasked?: () => void;
   required?: boolean;
   className?: string;
 }
 
-const FormInput: React.FC<Props> = ({ className, name, label, required, ...props }) => {
+const FormInput: React.FC<Props> = ({ className, name, label, masked, setMasked, required, ...props }) => {
   const {
     register,
     formState: { errors },
@@ -38,11 +41,23 @@ const FormInput: React.FC<Props> = ({ className, name, label, required, ...props
       <div className="relative">
         <Input className="h-12 text-md" {...register(name)} {...props} />
         {value && <ClearButton onClick={onClickClear} />}
+        {masked !== undefined && setMasked && (
+          <button
+            type="button"
+            onClick={setMasked}
+            className="absolute right-10 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700"
+          >
+            {masked ? <Eye size={20} /> : <EyeOff size={20} />}
+          </button>
+        )}
       </div>
-
       {errorText && <ErrorText text={errorText} className="mt-2" />}
     </div>
   )
 }
 
 export default FormInput
+
+// <button type="button" onClick={() => setMasked} aria-pressed={!masked}>
+//   {masked ? 'Показать' : 'Скрыть'}
+// </button>

@@ -21,7 +21,7 @@ export default function CheckoutPage () {
   const form = useForm<CheckoutFormValues>({
     resolver: zodResolver(checkoutFormSchema),
     defaultValues: {
-      email: '',
+      email: 'volkovaanastasia301@gmail.com',
       firstName: '',
       lastName: '',
       phone: '',

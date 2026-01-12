@@ -27,6 +27,7 @@ const ScrollToTop = () => {
           ? 'translate-y-0 opacity-100'
           : 'translate-y-10 opacity-0 pointer-events-none',
       )}
+      aria-hidden={ !isVisible }
       aria-label="Вернуться наверх"
     >
       <ArrowUp className="h-6 w-6" />

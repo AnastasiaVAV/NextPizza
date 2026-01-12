@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { formLoginSchema, TFormLoginValues } from './schema'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -12,6 +12,7 @@ interface Props {
 }
 
 const LoginForm: React.FC<Props> = ({ onClose }) => {
+  const [maskedPassword, setMaskedPassword] = useState(true)
   const form = useForm<TFormLoginValues>({
     resolver: zodResolver(formLoginSchema),
     defaultValues: {
@@ -54,7 +55,7 @@ const LoginForm: React.FC<Props> = ({ onClose }) => {
         </div>
 
         <FormInput name="email" label="E-Mail" required />
-        <FormInput name="password" label="Пароль" type="password" required />
+        <FormInput name="password" label="Пароль" type={maskedPassword ? 'password' : 'text'} masked={maskedPassword} setMasked={() => setMaskedPassword(v => !v)} required />
 
         <Button loading={form.formState.isSubmitting} className="h-12 text-base" type="submit">
           Войти

@@ -62,11 +62,11 @@ const CheckoutSidebar: React.FC<Props> = ({ totalAmount, loading, submitting, cl
         type="submit"
         className="w-full h-14 rounded-2xl mt-6 text-base font-bold">
         Перейти к оплате
-        <ArrowRight className="w-5 ml-2" />
+        <ArrowRight className="w-5 ml-2" /> 
       </Button>
 
       <div className='mt-8 text-gray-400 text-sm'>
-        <p>Для тестовой оплаты используйте следующий номер карты – <b>2202474301322987</b></p>
+        <p>Для тестовой оплаты используйте следующий номер банковской карты – <b>2202474301322987</b> (предоставлено сервисом Юкасса)</p>
       </div>
     </WhiteBlock>
   )
